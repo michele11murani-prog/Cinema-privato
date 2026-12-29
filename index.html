@@ -1,1 +1,133 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Cinema Privato</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #090909;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #111;
+      border-bottom: 1px solid #292929;
+    }
+    .logo {
+      color: #e50935;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    nav { color: #ccc; font-size: 13px; }
+    .hero {
+      padding: 65px 7%;
+      background: linear-gradient(110deg,#301018,#111 75%);
+    }
+    .hero h1 { font-size: 38px; margin: 0 0 12px; }
+    .hero p { color: #ccc; max-width: 420px; line-height: 1.6; }
+    .search {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      padding: 15px;
+      margin-top: 25px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: #171717;
+      color: white;
+      font-size: 16px;
+    }
+    main { padding: 28px 6%; }
+    h2 { font-size: 21px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 13px;
+    }
+    .card {
+      min-width: 0;
+      background: #191919;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .poster {
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(145deg,#51202d,#171717 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e9a1ae;
+      font-size: 30px;
+    }
+    .info { padding: 10px; }
+    .info strong { font-size: 13px; }
+    .info small { display: block; color: #999; margin-top: 5px; }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      font-size: 12px;
+    }
+    @media(min-width:700px) {
+      .grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CINEMA PRIVATO</div>
+    <nav>FILM &nbsp; SERIE TV</nav>
+  </header>
+
+  <section class="hero">
+    <h1>Il tuo cinema.<br>Le tue regole.</h1>
+    <p>Un unico spazio per organizzare e scoprire film e serie TV.</p>
+    <input class="search" id="search"
+      type="search" placeholder="Cerca un titolo...">
+  </section>
+
+  <main>
+    <h2>In evidenza</h2>
+    <div class="grid" id="catalog">
+      <article class="card">
+        <div class="poster">▶</div>
+        <div class="info"><strong>Il catalogo</strong><small>Film</small></div>
+      </article>
+      <article class="card">
+        <div class="poster">▶</div>
+        <div class="info"><strong>Le serie</strong><small>Serie TV</small></div>
+      </article>
+      <article class="card">
+        <div class="poster">★</div>
+        <div class="info"><strong>I preferiti</strong><small>La tua raccolta</small></div>
+      </article>
+    </div>
+  </main>
+
+  <footer> CINEMA PRIVATO · Il tuo spazio personale </footer>
+
+  <script>
+    const search = document.getElementById("search");
+    const cards = document.querySelectorAll(".card");
+
+    search.addEventListener("input", () => {
+      const term = search.value.toLowerCase();
+      cards.forEach(card => {
+        card.style.display =
+          card.innerText.toLowerCase().includes(term) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
+
